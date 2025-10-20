@@ -1,0 +1,839 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy 18th Birthday, Sage!</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary-pink: #ff4d6d;
+            --light-pink: #ff8fa3;
+            --dark-pink: #c9184a;
+            --accent-gold: #ffd166;
+            --text-dark: #5a3e36;
+            --text-light: #8a6d65;
+            --romantic-bg: #fff0f3;
+            --deep-rose: #ff2e63;
+            --soft-rose: #ff8fab;
+            --warm-pink: #ffafcc;
+            --light-lavender: #cdb4db;
+            --sidebar-bg: linear-gradient(135deg, #ffafbd, #ffc3a0);
+            --sidebar-text: #5a3e36;
+            --sidebar-active: rgba(255, 255, 255, 0.3);
+        }
+
+        body {
+            background: linear-gradient(135deg, #ffe5ec, #ffc2d1);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            width: 30%;
+            min-width: 280px;
+            background: var(--sidebar-bg);
+            padding: 2rem 1.5rem;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            box-shadow: 5px 0 15px rgba(0, 0, 0, 0.1);
+            z-index: 100;
+        }
+
+        .sidebar-header {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .sidebar-header h1 {
+            font-size: 2.2rem;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            margin-bottom: 0.5rem;
+        }
+
+        .sidebar-header .birthday-text {
+            font-size: 1.5rem;
+            color: white;
+            opacity: 0.9;
+        }
+
+        .nav-container {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .nav-item {
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            color: var(--sidebar-text);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .nav-item:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+            transform: translateX(5px);
+        }
+
+        .nav-item.active {
+            background-color: var(--sidebar-active);
+            color: white;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-item i {
+            font-size: 1.3rem;
+            width: 25px;
+            text-align: center;
+        }
+
+        /* Main Content Styles */
+        .main-content {
+            width: 70%;
+            margin-left: 30%;
+            padding: 2rem;
+        }
+
+        section {
+            margin-bottom: 3rem;
+            padding: 2.5rem;
+            background-color: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            animation: fadeIn 0.8s ease;
+        }
+
+        h2 {
+            color: var(--deep-rose);
+            margin-bottom: 2rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 3px solid var(--soft-rose);
+            font-size: 2.2rem;
+            text-align: center;
+        }
+
+        p {
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+            color: var(--text-light);
+            line-height: 1.8;
+        }
+
+        .highlight {
+            background: linear-gradient(135deg, var(--soft-rose), var(--deep-rose));
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+            border-left: 5px solid var(--dark-pink);
+            color: white;
+            font-size: 1.2rem;
+            text-align: center;
+        }
+
+        .qualities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2.5rem 0;
+        }
+
+        .quality-card {
+            background: linear-gradient(135deg, #ffe5ec, white);
+            padding: 1.8rem 1.5rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid rgba(255, 77, 109, 0.1);
+        }
+
+        .quality-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .quality-card i {
+            font-size: 2.5rem;
+            color: var(--deep-rose);
+            margin-bottom: 1.2rem;
+        }
+
+        .quality-card h3 {
+            color: var(--text-dark);
+            margin-bottom: 0.8rem;
+            font-size: 1.3rem;
+        }
+
+        .motivation-section {
+            background: linear-gradient(135deg, var(--accent-gold), var(--deep-rose));
+            padding: 3rem;
+            border-radius: 20px;
+            margin: 2.5rem 0;
+            color: white;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .motivation-section h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 1.2rem;
+            margin: 2.5rem 0;
+        }
+
+        .gallery-item {
+            height: 220px;
+            background-color: #ffe5ec;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-placeholder {
+            color: var(--deep-rose);
+            text-align: center;
+        }
+
+        .gallery-placeholder i {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+        }
+
+        form {
+            max-width: 700px;
+            margin: 0 auto;
+            background: #ffe5ec;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+        }
+
+        .form-group {
+            margin-bottom: 1.8rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.8rem;
+            color: var(--text-dark);
+            font-weight: 600;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border 0.3s ease;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            border-color: var(--deep-rose);
+            outline: none;
+        }
+
+        textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        button {
+            background: linear-gradient(135deg, var(--deep-rose), var(--dark-pink));
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            display: block;
+            margin: 0 auto;
+            box-shadow: 0 5px 15px rgba(255, 77, 109, 0.3);
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 77, 109, 0.4);
+        }
+
+        .letter-content {
+            font-style: italic;
+            line-height: 1.8;
+            padding: 2.5rem;
+            background-color: #ffe5ec;
+            border-radius: 15px;
+            margin: 2rem 0;
+            font-size: 1.1rem;
+            position: relative;
+        }
+
+        .letter-content::before {
+            content: """;
+            font-size: 6rem;
+            color: var(--soft-rose);
+            position: absolute;
+            top: -1rem;
+            left: 1rem;
+            opacity: 0.3;
+        }
+
+        .signature {
+            text-align: right;
+            margin-top: 3rem;
+            font-weight: 600;
+            color: var(--deep-rose);
+            font-size: 1.2rem;
+        }
+
+        footer {
+            background: linear-gradient(135deg, var(--deep-rose), var(--accent-gold));
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            border-radius: 15px;
+            margin-top: 3rem;
+        }
+
+        .heart {
+            color: #ff4d6d;
+            display: inline-block;
+            animation: heartbeat 1.5s ease infinite;
+        }
+
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: var(--accent-gold);
+            opacity: 0.7;
+            border-radius: 50%;
+        }
+
+        .love-quote {
+            font-style: italic;
+            text-align: center;
+            margin: 1.5rem 0;
+            padding: 1rem;
+            color: var(--deep-rose);
+            font-size: 1.3rem;
+        }
+
+        .admiration-section {
+            background: linear-gradient(135deg, #ffc8dd, #ffafcc);
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+            color: var(--text-dark);
+            text-align: center;
+        }
+
+        /* Mobile Navigation */
+        .mobile-nav-toggle {
+            display: none;
+            position: fixed;
+            top: 1rem;
+            left: 1rem;
+            background: var(--deep-rose);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            padding: 0.5rem 0.8rem;
+            font-size: 1.5rem;
+            z-index: 1000;
+            cursor: pointer;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            5% { transform: scale(1.1); }
+            10% { transform: scale(1); }
+            15% { transform: scale(1.1); }
+            20% { transform: scale(1); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .sidebar {
+                width: 35%;
+            }
+            
+            .main-content {
+                width: 65%;
+                margin-left: 35%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .mobile-nav-toggle {
+                display: block;
+            }
+            
+            .sidebar {
+                width: 280px;
+                transform: translateX(-100%);
+                transition: transform 0.3s ease;
+            }
+            
+            .sidebar.active {
+                transform: translateX(0);
+            }
+            
+            .main-content {
+                width: 100%;
+                margin-left: 0;
+                padding: 4rem 1.5rem 1.5rem;
+            }
+            
+            section {
+                padding: 1.5rem;
+            }
+            
+            .qualities-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            form {
+                padding: 1.5rem;
+            }
+            
+            .sidebar-header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .sidebar-header .birthday-text {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Mobile Navigation Toggle -->
+    <button class="mobile-nav-toggle" id="mobileNavToggle">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <!-- Sidebar Navigation -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h1>Happy 18th Birthday, Sage!</h1>
+            <div class="birthday-text">You're Finally an Adult!</div>
+        </div>
+        
+        <div class="nav-container">
+            <div class="nav-item active" data-target="home">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </div>
+            <div class="nav-item" data-target="qualities">
+                <i class="fas fa-heart"></i>
+                <span>Your Qualities</span>
+            </div>
+            <div class="nav-item" data-target="motivation">
+                <i class="fas fa-star"></i>
+                <span>Motivation</span>
+            </div>
+            <div class="nav-item" data-target="feelings">
+                <i class="fas fa-comments"></i>
+                <span>When We Fought</span>
+            </div>
+            <!-- <div class="nav-item" data-target="gallery">
+                <i class="fas fa-images"></i>
+                <span>Photos & Videos</span>
+            </div> -->
+            <div class="nav-item" data-target="letter">
+                <i class="fas fa-envelope"></i>
+                <span>A Letter</span>
+            </div>
+            <div class="nav-item" data-target="form">
+                <i class="fas fa-comment-dots"></i>
+                <span>Tell Me How You Feel</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Home Section -->
+        <section id="home">
+            <h2>Welcome to Your Special Birthday Website</h2>
+            <p>Sage, this website is my special gift to you - a place where I can express everything you mean to me and how much I admire you.</p>
+            
+            <div class="highlight">
+                <p>You're not just my best friend, you're the person who makes my world brighter just by being in it.</p>
+            </div>
+            
+            <div class="love-quote">"In your smile, I see something more beautiful than the........"</div>
+            
+            <p>From our first conversations(snap), I knew there was something special about you - your strength, your faith, your beautiful spirit, and even your dramatic moments that always keep things interesting.</p>
+            
+            <div class="motivation-section">
+                <h3>Happy 18th Birthday!</h3>
+                <p>Today, you officially step into adulthood, and I couldn't be more proud of the person you've become.</p>
+            </div>
+        </section>
+
+        <!-- Her Qualities Section -->
+        <section id="qualities">
+            <h2>What Makes You Extraordinary</h2>
+            <p>Sage, on your 18th birthday, I want to remind you of all the amazing qualities that make you the incredible person you are. These are just a few of the things I admire about you:</p>
+            
+            <div class="admiration-section">
+                <p>I admire you more than words can express. Your strength, your faith, and your beautiful heart inspire me every day.</p>
+            </div>
+            
+            <div class="qualities-grid">
+                <div class="quality-card">
+                    <i class="fas fa-heart"></i>
+                    <h3>Beautiful Inside & Out</h3>
+                    <p>Your inner beauty shines through in everything you do, Masha Allah</p>
+                </div>
+                <div class="quality-card">
+                    <i class="fas fa-book-open"></i>
+                    <h3>Quran Memorizer</h3>
+                    <p>Your dedication to memorizing the Quran is truly inspiring</p>
+                </div>
+                <div class="quality-card">
+                    <i class="fas fa-user-shield"></i>
+                    <h3>Strong Values</h3>
+                    <p>Your religious principles guide you in the most beautiful way</p>
+                </div>
+                <div class="quality-card">
+                    <i class="fas fa-spa"></i>
+                    <h3>Self-Care Queen</h3>
+                    <p>You understand the importance of taking care of yourself(Madam Skin Care😂)</p>
+                </div>
+                <div class="quality-card">
+                    <i class="fas fa-laugh"></i>
+                    <h3>My Drama Queen</h3>
+                    <p>Even your dramatic moments make our connection special</p>
+                </div>
+                <div class="quality-card">
+                    <i class="fas fa-star"></i>
+                    <h3>Future Doctor</h3>
+                    <p>Your ambition to study medicine shows your caring nature</p>
+                </div>
+            </div>
+            
+            <div class="love-quote">"I love the way you challenge me, the way you make me laugh, and the way you care about what's right."</div>
+            
+            <p>These qualities and many more make you the amazing person you are. I feel incredibly lucky to have you in my life.</p>
+        </section>
+
+        <!-- Motivation Section -->
+        <section id="motivation">
+            <h2>Your Bright Future Awaits</h2>
+            <p>Sage, as you turn 18 and step into adulthood, I want you to know that I believe in you completely. Your dream of becoming a doctor is not just a dream - it's your future.</p>
+            
+            <div class="highlight">
+                <p>When things get tough in your studies, remember why you started. You want to help people, to heal them, to make a difference. That's a noble goal that suits your beautiful heart.</p>
+            </div>
+            
+            <p>There will be challenging times ahead, but I know you have the strength, intelligence, and determination to overcome them. Your memorization of the Quran shows you have incredible discipline and focus.</p>
+            
+            <div class="admiration-section">
+                <p>I admire your determination and your commitment to your goals. You have what it takes to become an amazing doctor.</p>
+            </div>
+            
+            <div class="motivation-section">
+                <h3>You Are Capable of Amazing Things</h3>
+                <p>University will be demanding, but you have everything it takes. Your intelligence, dedication, and compassionate heart will carry you through to becoming an amazing doctor.</p>
+            </div>
+            
+            <p>Remember to take care of yourself along the way. Your skincare routine, your moments of rest - these are important too. A future doctor needs to care for herself as well as her patients.</p>
+        </section>
+
+        <!-- When We Fought Section -->
+        <section id="feelings">
+            <h2>Through Good Times and Challenges</h2>
+            <p>I want to be completely honest with you about how I feel when we have our disagreements. Those moments are difficult for me because I value our connection more than anything.</p>
+            
+            <div class="highlight">
+                <p>Even when we fight, I never stop caring about you. My frustration comes from wanting our bond to be strong, not from anger toward you.</p>
+            </div>
+            
+            <p>There have been times when I thought about walking away, not because I wanted to, but because I felt it might be better for both of us. But every time, I realized that what we have means too much to me to give up on.</p>
+            
+            <div class="admiration-section">
+                <p>I admire your strong personality, even when it challenges me. It's part of what makes you uniquely you.</p>
+            </div>
+            
+            <p>I understand that you speak from your emotions sometimes, and I'm learning to be more patient. What I want you to know is that I'll always be here, even when things are difficult, because you're worth it.</p>
+            
+            <div class="love-quote">"I love you even when we disagree, because our connection means more to me than any argument."</div>
+            
+            <div class="motivation-section">
+                <h3>My Promise to You</h3>
+                <p>I will always value you and our connection, through good times and challenging ones. You're not just my best friend - you're someone I truly care about deeply.</p>
+            </div>
+        </section>
+<!--        <!-- Gallery Section -->
+
+        <!-- A Letter Section -->
+        <section id="letter">
+            <h2>A Letter For You On Your 18th Birthday</h2>
+            
+            <div class="letter-content">
+                <p>My Dearest Sage,</p>
+                
+                <p>Happy 18th birthday! Today, you officially step into adulthood, and I couldn't be more proud of the person you've become.</p>
+                
+                <p>I wanted to write this letter to tell you how much you truly mean to me. From our first conversations, I knew there was something special about you - your strength, your faith, your beautiful spirit, and even your dramatic moments that always keep things interesting.</p>
+                
+                <p>You call me your "Besty" and say I'm one of the biggest gifts God gave you, but I want you to know that you're an incredible gift in my life too. Your presence has made me a better person, and I cherish our connection more than words can express.</p>
+                
+                <p>What we have is more than just friendship. It's a bond that goes deeper, with feelings that are real and true. I admire so much about you - your dedication to memorizing the Quran, your ambition to become a doctor, the way you take care of yourself, and the beautiful person you are inside and out.</p>
+                
+                <p>I love you, Sage. Not in the way people casually say it, but in a way that's deep and sincere. I love your strength, your faith, your beautiful heart, and even the way you stand up for what you believe in - like when you told me to remove my sister's picture without hijab because it was against our values, and the main reason you refuse to sent me that your pic, It wasnt because you didnt look nice, but because....(Wlh I do love that part of yours, always stiking to islam). That showed me how much you care about doing what's right.</p>
+                
+                <p>When we disagree, it's never because I don't care. It's because what we have matters so much to me that I want it to be the best it can be. I promise to always be honest with you and to value the special connection we share.</p>
+                
+                <p>As you move forward with your studies and your life, know that I'll always be here cheering for you. I believe in you completely and I know you'll achieve amazing things. You're going to make an incredible doctor one day.</p>
+                
+                <p>On your 18th birthday, I wish you all the happiness, success, and love you deserve. Thank you for being my Sage.</p>
+            </div>
+            
+            <div class="signature">
+                <p>With all my admiration and love,</p>
+                <p>Your Besty</p>
+            </div>
+        </section>
+
+        <!-- Form Section -->
+        <section id="form">
+            <h2>Send Me Your Feelings</h2>
+            <p>I'd love to know how you're feeling after seeing this website. Please share your thoughts with me directly via WhatsApp.</p>
+            
+            <form id="feelingsForm">
+                <div class="form-group">
+                    <label for="mood">How are you feeling today?</label>
+                    <select id="mood" required>
+                        <option value="">Select your mood</option>
+                        <option value="happy">Happy</option>
+                        <option value="emotional">Emotional</option>
+                        <option value="surprised">Surprised</option>
+                        <option value="thoughtful">Thoughtful</option>
+                        <option value="loved">Loved</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="message">What would you like to tell me?</label>
+                    <textarea id="message" placeholder="Share your thoughts and feelings about this website and us..." required></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="future">How do you see our connection in the future?</label>
+                    <textarea id="future" placeholder="Your hopes for what we have..." required></textarea>
+                </div>
+                
+                <button type="submit">Send Message via WhatsApp <i class="fab fa-whatsapp"></i></button>
+            </form>
+            
+            <div id="formResponse" style="display: none; margin-top: 2rem; padding: 1.5rem; background-color: #ffe5ec; border-radius: 15px; text-align: center;">
+                <p>Thank you for sharing your feelings with me. Your message means more than you know.</p>
+            </div>
+        </section>
+
+        <footer>
+            <p>Created with <span class="heart">❤</span> for Sage's 18th Birthday</p>
+            <p>You are loved and appreciated more than words can express</p>
+        </footer>
+    </div>
+
+    <script>
+        // Navigation functionality
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', function() {
+                // Remove active class from all nav items
+                document.querySelectorAll('.nav-item').forEach(nav => {
+                    nav.classList.remove('active');
+                });
+                
+                // Add active class to clicked nav item
+                this.classList.add('active');
+                
+                // Get target section
+                const targetId = this.getAttribute('data-target');
+                const targetSection = document.getElementById(targetId);
+                
+                // Scroll to target section
+                window.scrollTo({
+                    top: targetSection.offsetTop - 20,
+                    behavior: 'smooth'
+                });
+                
+                // Close sidebar on mobile after selection
+                if (window.innerWidth <= 768) {
+                    document.getElementById('sidebar').classList.remove('active');
+                }
+            });
+        });
+
+        // Mobile navigation toggle
+        document.getElementById('mobileNavToggle').addEventListener('click', function() {
+            document.getElementById('sidebar').classList.toggle('active');
+        });
+
+        // Form submission - Send WhatsApp message
+        document.getElementById('feelingsForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const mood = document.getElementById('mood').value;
+            const message = document.getElementById('message').value;
+            const future = document.getElementById('future').value;
+            
+            // Construct WhatsApp message
+            const whatsappMessage = `Mood: ${mood}%0AMessage: ${message}%0AFuture: ${future}`;
+            
+            // Your phone number (international format without +)
+            const phoneNumber = '2349112473302';
+            
+            // Create WhatsApp link
+            const whatsappLink = `https://wa.me/${phoneNumber}?text=${whatsappMessage}`;
+            
+            // Open WhatsApp
+            window.open(whatsappLink, '_blank');
+            
+            // Show response message
+            document.getElementById('formResponse').style.display = 'block';
+            
+            // Scroll to response
+            setTimeout(() => {
+                document.getElementById('formResponse').scrollIntoView({ behavior: 'smooth' });
+            }, 500);
+        });
+
+        // Create confetti effect
+        function createConfetti() {
+            const header = document.querySelector('header');
+            const colors = ['#ff4d6d', '#ff8fa3', '#ffd166', '#c9184a', '#ffb6c1', '#cdb4db', '#ffafcc'];
+            
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.animationDelay = Math.random() * 5 + 's';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.width = Math.random() * 10 + 5 + 'px';
+                confetti.style.height = confetti.style.width;
+                document.body.appendChild(confetti);
+                
+                // Animate confetti
+                confetti.animate([
+                    { transform: 'translateY(0) rotate(0deg)', opacity: 1 },
+                    { transform: `translateY(${window.innerHeight}px) rotate(${Math.random() * 360}deg)`, opacity: 0 }
+                ], {
+                    duration: Math.random() * 3000 + 2000,
+                    easing: 'cubic-bezier(0.215, 0.61, 0.355, 1)'
+                });
+            }
+        }
+
+        // Add scroll event listener to update active nav item
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('section');
+            const navItems = document.querySelectorAll('.nav-item');
+            
+            let currentSection = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                if (scrollY >= sectionTop) {
+                    currentSection = section.getAttribute('id');
+                }
+            });
+            
+            navItems.forEach(item => {
+                item.classList.remove('active');
+                if (item.getAttribute('data-target') === currentSection) {
+                    item.classList.add('active');
+                }
+            });
+        });
+
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            // Create confetti
+            createConfetti();
+            
+            // Add subtle animation to quality cards
+            const qualityCards = document.querySelectorAll('.quality-card');
+            qualityCards.forEach((card, index) => {
+                card.style.animationDelay = `${index * 0.1}s`;
+                card.style.animation = 'fadeIn 0.8s ease forwards';
+                card.style.opacity = '0';
+            });
+        });
+    </script>
+</body>
+</html>
